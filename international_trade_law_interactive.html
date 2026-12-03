@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>International Trade Law | Interactive Learning Lab</title>
+<style>
+:root{--ink:#17243a;--muted:#65738a;--paper:#f4f7fb;--panel:#fff;--line:#dce4ee;--navy:#142b4a;--blue:#2864a8;--teal:#16877e;--gold:#d69b35;--red:#b64c4c;--shadow:0 12px 32px rgba(24,45,75,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(115deg,#102743,#1d5275);color:white;padding:34px max(22px,calc((100% - 1180px)/2)) 30px}
+.kicker{text-transform:uppercase;letter-spacing:.16em;font-size:11px;color:#b9d8eb;font-weight:800}
+h1{font-size:clamp(28px,4vw,43px);line-height:1.1;margin:10px 0}
+header p{max-width:760px;color:#dce9f4;margin:10px 0 0}
+.shell{max-width:1180px;margin:0 auto;padding:24px 20px 56px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+.nav button,.btn{border:1px solid var(--line);background:white;color:var(--ink);padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer;transition:.15s}
+.nav button.active{background:var(--navy);border-color:var(--navy);color:white}
+button:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(20,43,74,.12)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #82b9e6;outline-offset:2px}
+.view{display:none}.view.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.span12{grid-column:span 12}.span8{grid-column:span 8}.span7{grid-column:span 7}.span6{grid-column:span 6}.span5{grid-column:span 5}.span4{grid-column:span 4}
+h2{font-size:23px;margin:0 0 8px}h3{font-size:17px;margin:0 0 8px}.muted{color:var(--muted)}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.pill{display:inline-block;padding:4px 9px;border-radius:99px;background:#eaf2fb;color:#285b8d;font-size:11px;font-weight:800;margin:3px 4px 3px 0}
+.principle{border-left:4px solid var(--teal);padding:10px 12px;background:#f3faf9;border-radius:0 9px 9px 0;margin:10px 0}
+label{display:block;font-weight:700;margin:12px 0 5px}input[type=range]{width:100%;accent-color:var(--blue)}select{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink)}
+.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}
+.stat{background:#f1f5fa;border-radius:11px;padding:12px}.stat strong{display:block;font-size:22px;color:var(--navy)}.stat small{color:var(--muted)}
+.barwrap{height:19px;background:#e9eef5;border-radius:99px;overflow:hidden;margin:8px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,#16877e,#4d9cbd);transition:width .25s}
+.tradeflow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 0}
+.country{flex:1;text-align:center;padding:15px 8px;border-radius:12px;background:#f0f5fa;border:1px solid var(--line);font-weight:800}
+.arrow{font-size:24px;color:var(--teal)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.step{padding:12px;border-radius:10px;background:#f2f5f9;border:1px solid var(--line);font-size:13px}
+.step b{display:block;color:var(--blue);margin-bottom:4px}
+.question{padding:14px;border:1px solid var(--line);border-radius:12px;margin:12px 0}
+.option{display:block;width:100%;text-align:left;margin:7px 0;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;cursor:pointer;color:var(--ink)}
+.option.correct{border-color:#16877e;background:#eaf8f4}.option.wrong{border-color:#b64c4c;background:#fff1f1}
+.feedback{font-size:13px;margin-top:8px;color:var(--muted);min-height:20px}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+footer{max-width:1180px;margin:0 auto;padding:0 20px 28px;color:var(--muted);font-size:12px}
+@media(max-width:760px){.span8,.span7,.span6,.span5,.span4{grid-column:span 12}.steps{grid-template-columns:repeat(2,1fr)}.statrow{grid-template-columns:1fr}.tradeflow{flex-direction:column}.arrow{transform:rotate(90deg)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">Interactive learning lab · Public international economic law</div>
+  <h1>International Trade Law</h1>
+  <p>Explore how international rules govern trade between states: the principles of the WTO, the effects of tariffs, and the way trade disputes are addressed.</p>
+</header>
+<main class="shell">
+  <nav class="nav" aria-label="Learning modules">
+    <button class="active" data-view="overview">01 · Foundations</button>
+    <button data-view="principles">02 · WTO principles</button>
+    <button data-view="tariff">03 · Tariff simulator</button>
+    <button data-view="disputes">04 · Trade disputes</button>
+    <button data-view="quiz">05 · Knowledge check</button>
+  </nav>
+
+  <section id="overview" class="view active">
+    <div class="grid">
+      <article class="card span8">
+        <div class="eyebrow">Start here</div><h2>What is international trade law?</h2>
+        <p>International trade law is the body of rules, agreements and institutions that regulates cross-border trade in goods and services, and certain trade-related matters. It sets disciplines on how governments treat imports, exports and foreign suppliers.</p>
+        <div class="principle"><b>Central idea:</b> states retain regulatory authority, but when they undertake trade commitments, the exercise of that authority may be constrained by agreed international obligations.</div>
+        <h3>Where do the rules come from?</h3>
+        <p><span class="pill">WTO agreements</span><span class="pill">Regional trade agreements</span><span class="pill">Bilateral treaties</span><span class="pill">Customary international law</span><span class="pill">Domestic trade legislation</span></p>
+        <p class="muted">The World Trade Organization (WTO) is the principal multilateral institution. Its agreements form a treaty framework negotiated by its members.</p>
+      </article>
+      <aside class="card span4">
+        <div class="eyebrow">Learning map</div><h3>Follow a trade measure</h3>
+        <p class="muted">A government introduces a measure affecting imported goods. Ask four questions:</p>
+        <ol><li>Which agreement applies?</li><li>Is there unequal treatment?</li><li>Is the measure justified by an exception?</li><li>What procedure is available to challenge it?</li></ol>
+      </aside>
+      <article class="card span12">
+        <h3>Illustrative trade relationship</h3>
+        <div class="tradeflow"><div class="country">Country A<br><small class="muted">Exporter</small></div><div class="arrow">→ → →</div><div class="country">Border rules<br><small class="muted">Tariffs · standards · customs</small></div><div class="arrow">→ → →</div><div class="country">Country B<br><small class="muted">Importer</small></div></div>
+        <p class="muted">Trade law does not simply require every border to be open. It disciplines specified measures and recognises policy space through negotiated rules and exceptions.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="principles" class="view">
+    <div class="grid">
+      <article class="card span7">
+        <div class="eyebrow">Core WTO disciplines</div><h2>Four principles to recognise</h2>
+        <div class="principle"><b>Most-Favoured-Nation (MFN) — GATT Article I</b><br>Generally, an advantage given to a product from one WTO member must be extended immediately and unconditionally to like products from all WTO members, subject to recognised exceptions.</div>
+        <div class="principle"><b>National Treatment — GATT Article III</b><br>Imported products should not be treated less favourably than like domestic products through internal taxes or regulations once they have entered the market, subject to the agreement's detailed rules.</div>
+        <div class="principle"><b>Tariff bindings — GATT Article II</b><br>A member's applied customs duty must generally not exceed the maximum rate it has committed in its WTO schedule.</div>
+        <div class="principle"><b>Transparency</b><br>Publication and notification obligations make trade measures more predictable and allow members to scrutinise them.</div>
+      </article>
+      <article class="card span5">
+        <div class="eyebrow">Test the rule</div><h3>MFN or National Treatment?</h3>
+        <p class="muted">Choose the legal issue that best matches the scenario.</p>
+        <label for="scenario">Scenario</label>
+        <select id="scenario">
+          <option value="mfn">A country gives imports from State X a lower customs duty than like imports from State Y.</option>
+          <option value="nt">After importation, a country imposes a higher internal tax on imported beer than on like domestic beer.</option>
+          <option value="binding">A country charges a customs duty above the maximum rate in its WTO schedule.</option>
+        </select>
+        <button class="btn" id="checkPrinciple" style="margin-top:12px;background:var(--navy);color:white">Check legal principle</button>
+        <div id="principleAnswer" class="feedback" aria-live="polite">Select a scenario and check your answer.</div>
+      </article>
+    </div>
+  </section>
+
+  <section id="tariff" class="view">
+    <div class="grid">
+      <article class="card span5">
+        <div class="eyebrow">Interactive model</div><h2>Tariff simulator</h2>
+        <p class="muted">A tariff is a customs duty imposed on an imported product. Adjust the illustrative values to see how the border tax changes the import cost.</p>
+        <label for="price">Pre-tariff product value: <span id="priceVal">₹1,000</span></label>
+        <input id="price" type="range" min="100" max="5000" step="100" value="1000">
+        <label for="rate">Tariff rate: <span id="rateVal">10%</span></label>
+        <input id="rate" type="range" min="0" max="100" step="1" value="10">
+        <label for="quantity">Units imported</label>
+        <input id="quantity" type="range" min="1" max="100" value="20">
+        <p class="muted">Quantity: <b id="quantityVal">20 units</b></p>
+      </article>
+      <article class="card span7">
+        <div class="eyebrow">Calculated outcome</div><h2>Estimated customs duty</h2>
+        <div class="statrow">
+          <div class="stat"><small>Duty per unit</small><strong id="dutyUnit">₹100</strong></div>
+          <div class="stat"><small>Cost per unit after tariff</small><strong id="landedUnit">₹1,100</strong></div>
+          <div class="stat"><small>Total duty</small><strong id="totalDuty">₹2,000</strong></div>
+        </div>
+        <h3 style="margin-top:20px">Cost composition per unit</h3>
+        <div class="barwrap"><div id="baseBar" class="bar" style="width:90%"></div></div>
+        <p class="muted" id="costText">₹1,000 product value + ₹100 duty = ₹1,100 before other costs.</p>
+        <div class="principle"><b>Legal connection:</b> compare the applied tariff with the member's bound rate in its WTO schedule. The simulator illustrates arithmetic only; it does not determine whether a tariff is lawful under a particular schedule or agreement.</div>
+      </article>
+      <article class="card span12">
+        <h3>What this model does not include</h3>
+        <p class="muted">Freight, insurance, customs valuation disputes, preferential tariff treatment, exemptions, taxes other than the selected tariff, exchange-rate effects and changes in consumer or producer behaviour are excluded. The numbers are illustrative, not actual tariff data.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="disputes" class="view">
+    <div class="grid">
+      <article class="card span7">
+        <div class="eyebrow">WTO dispute settlement</div><h2>How a dispute may proceed</h2>
+        <p>A WTO member may challenge another member's measure where it considers that the measure is inconsistent with a covered agreement or otherwise impairs a negotiated benefit.</p>
+        <div class="steps">
+          <div class="step"><b>1 · Consultations</b>Members try to resolve the dispute through discussions.</div>
+          <div class="step"><b>2 · Panel</b>If unresolved, a panel examines the claims and evidence.</div>
+          <div class="step"><b>3 · Report</b>The panel issues findings on the relevant WTO obligations.</div>
+          <div class="step"><b>4 · Implementation</b>The responding member is expected to bring an inconsistent measure into conformity; compliance may be reviewed.</div>
+        </div>
+        <p class="muted" style="margin-top:14px">Important current-law note: the WTO Appellate Body has been unable to hear appeals since December 2019 because vacancies have prevented it from operating. Some members use the Multi-Party Interim Appeal Arbitration Arrangement (MPIA), while other disputes may face procedural complications if appealed into the void.</p>
+      </article>
+      <article class="card span5">
+        <div class="eyebrow">Apply the framework</div><h3>Hypothetical case file</h3>
+        <p><b>Facts:</b> State A prohibits imports of a food product from State B, citing a food-safety risk. State B says the restriction is scientifically unsupported and discriminatory.</p>
+        <p><b>Potential legal framework:</b></p>
+        <ul><li>GATT 1994, including Article XI (quantitative restrictions) and potentially Article XX(b) (health exception).</li><li>SPS Agreement, if the measure is an SPS measure within its scope.</li></ul>
+        <p class="muted"><b>Questions to investigate:</b> Is the measure within the SPS Agreement? Is it based on a risk assessment? Is it applied consistently? Does a relevant international standard exist? The facts given are insufficient to decide the dispute.</p>
+      </article>
+      <article class="card span12">
+        <h3>Common WTO agreement areas</h3>
+        <table><thead><tr><th>Agreement / instrument</th><th>Subject</th><th>Typical legal question</th></tr></thead><tbody>
+          <tr><td>GATT 1994</td><td>Trade in goods</td><td>Does a tariff or other goods measure breach a GATT obligation?</td></tr>
+          <tr><td>GATS</td><td>Trade in services</td><td>What market-access or national-treatment commitments apply?</td></tr>
+          <tr><td>TRIPS</td><td>Trade-related intellectual property</td><td>Are minimum IP protection and enforcement standards observed?</td></tr>
+          <tr><td>SPS Agreement</td><td>Food safety and animal/plant health measures</td><td>Is the measure science- and risk-based under SPS disciplines?</td></tr>
+          <tr><td>TBT Agreement</td><td>Technical regulations, standards and conformity assessment</td><td>Does a technical measure create an unjustifiable obstacle to trade?</td></tr>
+        </tbody></table>
+      </article>
+    </div>
+  </section>
+
+  <section id="quiz" class="view">
+    <div class="grid"><article class="card span8">
+      <div class="eyebrow">Knowledge check</div><h2>Test your understanding</h2>
+      <p class="muted">Choose one answer for each question. Feedback appears immediately.</p>
+      <div id="quizArea"></div>
+      <button class="btn" id="resetQuiz" style="background:var(--navy);color:white">Reset quiz</button>
+      <p id="score" aria-live="polite" class="feedback"></p>
+    </article><aside class="card span4"><h3>Revision checklist</h3><ul><li>Distinguish MFN from National Treatment.</li><li>Understand bound and applied tariffs.</li><li>Identify the relevant WTO agreement before applying a rule.</li><li>Separate the breach analysis from the justification or exception.</li><li>Remember that WTO dispute settlement is state-to-state.</li></ul></aside></div>
+  </section>
+</main>
+<footer>Educational demonstration only. It is not legal advice and does not replace the text of WTO agreements, members' schedules, dispute reports or domestic legislation. Always verify the applicable treaty text and current procedural position.</footer>
+<script>
+const tabs=document.querySelectorAll('.nav button');
+tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>x.classList.remove('active'));document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.view).classList.add('active')}));
+const money=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+function updateTariff(){let p=+price.value,r=+rate.value,q=+quantity.value,d=p*r/100,land=p+d;priceVal.textContent=money(p);rateVal.textContent=r+'%';quantityVal.textContent=q+' units';dutyUnit.textContent=money(d);landedUnit.textContent=money(land);totalDuty.textContent=money(d*q);baseBar.style.width=(p/land*100)+'%';costText.textContent=`${money(p)} product value + ${money(d)} duty = ${money(land)} before other costs.`}
+['price','rate','quantity'].forEach(id=>document.getElementById(id).addEventListener('input',updateTariff));updateTariff();
+checkPrinciple.addEventListener('click',()=>{const v=scenario.value;const data={mfn:['Most-Favoured-Nation (MFN), GATT Article I','The issue is unequal treatment between like imports from different WTO members. Check whether an exception, such as a qualifying free-trade area or customs union, applies.'],nt:['National Treatment, GATT Article III','The issue is less favourable internal tax treatment of imported products compared with like domestic products.'],binding:['Tariff binding, GATT Article II','The issue is whether the applied customs duty exceeds the member’s scheduled maximum commitment.']};principleAnswer.innerHTML='<b>'+data[v][0]+'</b><br>'+data[v][1]});
+const questions=[
+{q:'A WTO member gives a tariff advantage to like products from one member. Which principle is primarily engaged?',a:['National Treatment','Most-Favoured-Nation','Tariff binding','Transparency'],c:1,e:'MFN generally requires an advantage for like products from one member to be extended to all WTO members, subject to exceptions.'},
+{q:'A higher internal tax is imposed on imported products than on like domestic products. Which GATT rule is most relevant?',a:['GATT Article I','GATT Article II','GATT Article III','GATT Article XI'],c:2,e:'Article III addresses internal taxes and regulations and the national-treatment obligation.'},
+{q:'What does a bound tariff rate represent?',a:['The average tariff actually collected','The maximum tariff commitment in the member’s schedule','A tariff charged only on services','A temporary safeguard duty'],c:1,e:'A bound rate is a ceiling commitment. The applied rate may be lower, but generally cannot exceed the binding.'},
+{q:'Which WTO agreement is specifically concerned with food safety and animal and plant health measures?',a:['TRIPS','GATS','SPS Agreement','TBT Agreement'],c:2,e:'The SPS Agreement disciplines sanitary and phytosanitary measures, including relevant food-safety and plant-health measures.'},
+{q:'Who may bring a WTO dispute under the WTO dispute settlement system?',a:['An individual exporter directly','A private corporation directly','A WTO member government','Any consumer group'],c:2,e:'WTO dispute settlement is intergovernmental. A private party may lobby its government, but cannot itself bring a WTO case.'}
+];
+function renderQuiz(){quizArea.innerHTML='';score.textContent='';questions.forEach((q,i)=>{let box=document.createElement('div');box.className='question';let title=document.createElement('b');title.textContent=(i+1)+'. '+q.q;box.appendChild(title);let fb=document.createElement('div');fb.className='feedback';q.a.forEach((a,j)=>{let btn=document.createElement('button');btn.className='option';btn.textContent=String.fromCharCode(65+j)+'. '+a;btn.addEventListener('click',()=>{if(box.dataset.done)return;box.dataset.done='1';btn.classList.add(j===q.c?'correct':'wrong');if(j!==q.c)box.querySelectorAll('.option')[q.c].classList.add('correct');fb.textContent=(j===q.c?'Correct. ':'Not quite. ')+q.e;answered++;if(j===q.c)correct++;score.textContent=`Score: ${correct} / ${answered} answered`;});box.appendChild(btn)});box.appendChild(fb);quizArea.appendChild(box)})}
+let answered=0,correct=0;renderQuiz();resetQuiz.addEventListener('click',()=>{answered=0;correct=0;renderQuiz()});
+</script>
+</body></html>
